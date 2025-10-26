@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <title>Lista de Usuarios</title>
+</head>
+<body>
+    <div class="container">
+        <h2 class="mt-4">Lista de Usuarios</h2>
+        <a href="/logout" class="btn btn-danger float-right">Cerrar Sesión</a>
+        <% if (currentUser.role === 'ADMIN') { %>
+            <a href="/users/add" class="btn btn-success mb-3">Crear Nuevo Usuario</a>
+        <% } %>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Usuario</th>
+                    <th>Email</th>
+                    <th>Rol</th>
+                    <% if (currentUser.role === 'ADMIN') { %>
+                        <th>Acciones</th>
+                    <% } %>
+                </tr>
+            </thead>
+            <tbody>
+                <% users.forEach(function(user) { %>
+                    <tr>
+                        <td><%= user.id %></td>
+                        <td><%= user.username %></td>
+                        <td><%= user.email %></td>
+                        <td><%= user.role %></td>
+                        <% if (currentUser.role === 'ADMIN') { %>
+                            <td>
+                                <a href="/users/edit/<%= user.id %>" class="btn btn-sm btn-info">Editar</a>
+                                <a href="/users/delete/<%= user.id %>" class="btn btn-sm btn-danger" onclick="return confirm('¿Estás seguro de que deseas eliminar este usuario?');">Eliminar</a>
+                            </td>
+                        <% } %>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Usuario | EventLink</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <script src="https://kit.fontawesome.com/a2e8e6a7c7.js" crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      background: radial-gradient(circle at top left, #0D001A, #15002C 80%);
+      color: #F4EFFF;
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+    }
+    .dashboard {
+      background: rgba(25, 0, 55, 0.85);
+      border: 1px solid #C724FF;
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(199, 36, 255, 0.4);
+      margin-top: 3rem;
+      padding: 2.5rem;
+      backdrop-filter: blur(6px);
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid #C724FF;
+      border-radius: 14px;
+      transition: 0.3s ease;
+      color: #F4EFFF;
+    }
+    .card:hover {
+      box-shadow: 0 0 20px #C724FF;
+      transform: translateY(-6px);
+    }
+    .card i {
+      font-size: 2.3rem;
+      color: #C724FF;
+      text-shadow: 0 0 12px #C724FF;
+    }
+    .btn-neon {
+      background: linear-gradient(90deg, #C724FF, #E0A3FF);
+      border: none;
+      color: white;
+      border-radius: 25px;
+      box-shadow: 0 0 20px #C724FF;
+      transition: 0.2s ease-in-out;
+    }
+    .btn-neon:hover {
+      box-shadow: 0 0 30px #E0A3FF;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+  <%- include('partials/navbar') %>
+
+  <div class="container dashboard text-center">
+    <h2 class="mb-4"><i class="fas fa-user-circle"></i> Bienvenido, <%= user.username %></h2>
+    <p class="text-muted">Explora tus boletos y personaliza tu perfil en EventLink.</p>
+
+    <div class="row mt-4">
+      <div class="col-md-4 mb-4">
+        <div class="card p-4">
+          <i class="fas fa-ticket-alt mb-3"></i>
+          <h5>Mis boletos</h5>
+          <p>Consulta tus entradas y próximos eventos.</p>
+          <button class="btn btn-neon btn-sm">Ver boletos</button>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card p-4">
+          <i class="fas fa-heart mb-3"></i>
+          <h5>Favoritos</h5>
+          <p>Guarda eventos destacados.</p>
+          <button class="btn btn-neon btn-sm">Ver favoritos</button>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card p-4">
+          <i class="fas fa-user-cog mb-3"></i>
+          <h5>Perfil</h5>
+          <p>Actualiza tus datos personales.</p>
+          <button class="btn btn-neon btn-sm">Editar perfil</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
